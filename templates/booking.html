@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Seats | {{ movie.title }}{% endblock %}
+
+{% block content %}
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <h1 class="h3 fw-bold mb-2">Select Your Seats</h1>
+      <p class="text-muted mb-4">{{ movie.title }} | {{ movie.show_time.strftime('%d %b %Y, %I:%M %p') }}</p>
+
+      <div class="screen mb-4 text-center">SCREEN</div>
+
+      <form method="POST" id="bookingForm">
+        <div class="seat-grid">
+          {% for seat in seats %}
+            <input
+              type="checkbox"
+              class="btn-check"
+              name="seat_ids"
+              value="{{ seat.id }}"
+              id="seat{{ seat.id }}"
+              {% if seat.is_booked %}disabled{% endif %}
+            />
+            <label
+              class="seat-label {% if seat.is_booked %}seat-booked{% endif %}"
+              for="seat{{ seat.id }}"
+            >
+              {{ seat.seat_number }}
+            </label>
+          {% endfor %}
+        </div>
+
+        <div class="d-flex flex-wrap gap-3 small mt-4 mb-4">
+          <span><span class="legend-box bg-white border"></span> Available</span>
+          <span><span class="legend-box bg-primary"></span> Selected</span>
+          <span><span class="legend-box bg-secondary"></span> Booked</span>
+        </div>
+
+        <button type="submit" class="btn btn-danger btn-lg loading-btn">
+          <span class="btn-text"><i class="bi bi-check-circle me-2"></i>Confirm Booking</span>
+          <span class="spinner-border spinner-border-sm ms-2 d-none" aria-hidden="true"></span>
+        </button>
+      </form>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm sticky-lg-top" style="top: 5rem">
+        <div class="card-body">
+          <h2 class="h5">Booking Summary</h2>
+          <hr />
+          <p class="mb-1"><strong>Movie:</strong> {{ movie.title }}</p>
+          <p class="mb-1"><strong>Theater:</strong> {{ movie.theater_name }}</p>
+          <p class="mb-3"><strong>Price:</strong> Rs. {{ '%.2f'|format(movie.ticket_price) }} / seat</p>
+          <p class="text-muted small mb-0">Select one or more available seats and click confirm.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ movie.title }} | CineReserve{% endblock %}
+
+{% block content %}
+  <div class="row g-4 align-items-start">
+    <div class="col-md-4">
+      <img src="{{ movie.poster_url }}" alt="{{ movie.title }} poster" class="img-fluid rounded-4 shadow-sm" />
+    </div>
+    <div class="col-md-8">
+      <h1 class="display-6 fw-bold mb-2">{{ movie.title }}</h1>
+      <p class="text-muted mb-4">{{ movie.genre }} | {{ movie.language }} | {{ movie.duration_minutes }} min</p>
+
+      <div class="row row-cols-1 row-cols-sm-2 g-3 mb-4">
+        <div>
+          <p class="mb-1"><i class="bi bi-geo-alt me-2"></i><strong>Theater:</strong> {{ movie.theater_name }}</p>
+          <p class="mb-1"><i class="bi bi-calendar-event me-2"></i><strong>Show Time:</strong> {{ movie.show_time.strftime('%d %b %Y, %I:%M %p') }}</p>
+        </div>
+        <div>
+          <p class="mb-1"><i class="bi bi-check2-circle me-2"></i><strong>Available Seats:</strong> {{ movie.available_seats }}</p>
+          <p class="mb-1"><i class="bi bi-currency-rupee me-2"></i><strong>Ticket Price:</strong> {{ '%.2f'|format(movie.ticket_price) }}</p>
+        </div>
+      </div>
+
+      <p class="mb-4">{{ movie.description }}</p>
+
+      {% if movie.available_seats > 0 %}
+        <a href="{{ url_for('book_movie', movie_id=movie.id) }}" class="btn btn-danger btn-lg loading-link">
+          <i class="bi bi-ticket-perforated me-2"></i>Book Ticket
+        </a>
+      {% else %}
+        <button class="btn btn-secondary btn-lg" disabled>House Full</button>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

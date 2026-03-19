@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Register | CineReserve{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4 p-md-5">
+          <h1 class="h3 fw-bold mb-4 text-center">Create Account</h1>
+          <form method="POST" novalidate>
+            <div class="mb-3">
+              <label for="full_name" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="full_name" name="full_name" minlength="3" required />
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" name="email" required />
+            </div>
+            <div class="mb-4">
+              <label for="password" class="form-label">Password</label>
+              <input type="password" class="form-control" id="password" name="password" minlength="6" required />
+            </div>
+            <button type="submit" class="btn btn-danger w-100 loading-btn">
+              <span class="btn-text">Register</span>
+              <span class="spinner-border spinner-border-sm ms-2 d-none" aria-hidden="true"></span>
+            </button>
+          </form>
+          <p class="text-center mt-4 mb-0 small">
+            Already have an account?
+            <a href="{{ url_for('login') }}" class="text-decoration-none fw-semibold">Login</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

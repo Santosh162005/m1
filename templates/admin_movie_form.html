@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if movie %}Edit Movie{% else %}Add Movie{% endif %} | CineReserve{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 fw-bold mb-0">{% if movie %}Edit Movie{% else %}Add Movie{% endif %}</h1>
+        <a href="{{ url_for('admin_movies') }}" class="btn btn-outline-dark btn-sm">Back to Admin</a>
+      </div>
+
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <form method="POST" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="title" class="form-label">Movie Title</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="title"
+                  name="title"
+                  value="{{ movie.title if movie else '' }}"
+                  required
+                />
+              </div>
+
+              <div class="col-md-3">
+                <label for="genre" class="form-label">Genre</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="genre"
+                  name="genre"
+                  value="{{ movie.genre if movie else '' }}"
+                  required
+                />
+              </div>
+
+              <div class="col-md-3">
+                <label for="language" class="form-label">Language</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="language"
+                  name="language"
+                  value="{{ movie.language if movie else '' }}"
+                  required
+                />
+              </div>
+
+              <div class="col-md-4">
+                <label for="duration_minutes" class="form-label">Duration (minutes)</label>
+                <input
+                  type="number"
+                  min="1"
+                  class="form-control"
+                  id="duration_minutes"
+                  name="duration_minutes"
+                  value="{{ movie.duration_minutes if movie else '' }}"
+                  required
+                />
+              </div>
+
+              <div class="col-md-4">
+                <label for="ticket_price" class="form-label">Ticket Price</label>
+                <input
+                  type="number"
+                  min="1"
+                  step="0.01"
+                  class="form-control"
+                  id="ticket_price"
+                  name="ticket_price"
+                  value="{{ movie.ticket_price if movie else '' }}"
+                  required
+                />
+              </div>
+
+              <div class="col-md-4">
+                <label for="show_time" class="form-label">Show Time</label>
+                <input
+                  type="datetime-local"
+                  class="form-control"
+                  id="show_time"
+                  name="show_time"
+                  value="{{ movie.show_time.strftime('%Y-%m-%dT%H:%M') if movie else '' }}"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="theater_name" class="form-label">Theater Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="theater_name"
+                  name="theater_name"
+                  value="{{ movie.theater_name if movie else '' }}"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6">
+                <label for="poster_url" class="form-label">Poster URL</label>
+                <input
+                  type="url"
+                  class="form-control"
+                  id="poster_url"
+                  name="poster_url"
+                  value="{{ movie.poster_url if movie else '' }}"
+                  required
+                />
+              </div>
+
+              <div class="col-12">
+                <label for="description" class="form-label">Description</label>
+                <textarea
+                  class="form-control"
+                  id="description"
+                  name="description"
+                  rows="4"
+                  required
+                >{{ movie.description if movie else '' }}</textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-danger mt-4 loading-btn">
+              <span class="btn-text">{% if movie %}Update Movie{% else %}Save Movie{% endif %}</span>
+              <span class="spinner-border spinner-border-sm ms-2 d-none" aria-hidden="true"></span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

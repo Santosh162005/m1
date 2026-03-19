@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Movies | CineReserve{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 fw-bold mb-0">Available Movies</h1>
+    <span class="badge text-bg-dark">{{ movies|length }} movies</span>
+  </div>
+
+  <div class="row g-4">
+    {% for movie in movies %}
+      <div class="col-sm-6 col-lg-4">
+        <article class="card h-100 border-0 shadow-sm movie-card">
+          <img src="{{ movie.poster_url }}" class="card-img-top poster" alt="{{ movie.title }} poster" />
+          <div class="card-body d-flex flex-column">
+            <h2 class="h5 card-title">{{ movie.title }}</h2>
+            <p class="small text-muted mb-2">{{ movie.genre }} | {{ movie.language }} | {{ movie.duration_minutes }} min</p>
+            <p class="small mb-1"><i class="bi bi-geo-alt me-1"></i>{{ movie.theater_name }}</p>
+            <p class="small mb-1"><i class="bi bi-clock me-1"></i>{{ movie.show_time.strftime('%d %b %Y, %I:%M %p') }}</p>
+            <p class="small mb-1"><i class="bi bi-currency-rupee me-1"></i>{{ '%.2f'|format(movie.ticket_price) }} per seat</p>
+            <p class="small mb-3"><i class="bi bi-check2-circle me-1"></i>{{ movie.available_seats }} seats available</p>
+            <a href="{{ url_for('movie_details', movie_id=movie.id) }}" class="btn btn-dark mt-auto">View Details</a>
+          </div>
+        </article>
+      </div>
+    {% else %}
+      <div class="col-12">
+        <div class="alert alert-info">No movies found.</div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}
